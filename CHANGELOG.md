@@ -27,6 +27,9 @@ changes inline only. See the deprecation policy in
 
 ### Changed
 
+- `mms import --help` no longer prints the `--from` default twice (issue #1746).
+  **Behavior change**: `mms import --help` now prints `Host config to scan. [default: all]`
+  once for `--from`, instead of `Host config to scan (default: all). [default: all]`.
 - A response with two or more text blocks that all carry the same
   `annotations` and no block `_meta` is now joined and handled as one
   annotated block (issue #1120), when the response is text-only, the tool is

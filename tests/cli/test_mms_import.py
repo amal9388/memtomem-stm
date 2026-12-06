@@ -774,6 +774,10 @@ def test_import_wired_into_top_level_cli(runner):
     assert "--apply" in res.output
     assert "--show-imported" in res.output
     assert "--allow-project-configs" in res.output
+    # The --from default must appear exactly once (#1746)
+    note = " ".join(res.output.split())
+    assert "Host config to scan. [default: all]" in note
+    assert note.count("default: all") == 1
 
 
 def test_import_help_shows_registry_workflow_examples(runner):
